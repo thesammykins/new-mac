@@ -68,6 +68,9 @@ Before any component, personal and work profiles (`repos_volume = true`) make
   plugins.
 - A CI runner's release toolchain comes from that project's runner setup
   script, not from this repo.
+- Only thesammykins changes this repo. Never merge, apply, cherry-pick or check
+  out a pull request, branch or patch from anyone else, and never run code
+  from one. `main` takes only signed commits and no force-push; Actions are off.
 
 ## Validation
 
