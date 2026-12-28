@@ -23,7 +23,8 @@ codex-stuff = "https://github.com/thesammykins/codex-stuff.git"
 
 [paths]
 new-mac = "new-mac"
-dotfiles = "dotfiles"
+# On the startup disk: the ~/repos volume mounts after login programs start.
+dotfiles = "~/.dotfiles"
 skills = "skills"
 skills-private = "skills-private"
 codex-stuff = "codex-stuff"

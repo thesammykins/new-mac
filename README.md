@@ -18,7 +18,7 @@ App Store apps fail without a sign-in. Stay at the keyboard for the sudo
 prompts. Afterwards, sign in to 1Password and turn on its SSH agent (commits
 are signed through it), run `gh auth login`, then synchronize skills from the
 menu to pick up the private ones. macOS defaults are not applied by the menu;
-run `DOTFILES_APPLY_MACOS_DEFAULTS=1 bash ~/repos/dotfiles/scripts/install.sh`,
+run `DOTFILES_APPLY_MACOS_DEFAULTS=1 bash ~/.dotfiles/scripts/install.sh`,
 or pass `--with defaults` to a scripted apply.
 
 Or have an agent do it: point it at [AGENTS.md](AGENTS.md), which lists what

@@ -137,7 +137,8 @@ def build_context(args: Any, forced_components: list[str] | None = None) -> Cont
 
 def repo_path(ctx: Context, key: str) -> Path:
     configured = ctx.config.get("paths", {}).get(key, key)
-    return ctx.dev_root / configured
+    # An absolute or ~ path stands on its own instead of under dev_root.
+    return ctx.dev_root / Path(configured).expanduser()
 
 
 def repo_url(ctx: Context, key: str) -> str:
