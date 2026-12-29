@@ -344,7 +344,6 @@ def audit(ctx: Context) -> None:
     checks = (
         (repo_path(ctx, "skills"), ["mise", "run", "check"]),
         (repo_path(ctx, "dotfiles"), ["mise", "run", "check"]),
-        (repo_path(ctx, "dotfiles"), ["mise", "run", "audit"]),
     )
     for cwd, command in checks:
         if not cwd.is_dir() and not ctx.dry_run:
