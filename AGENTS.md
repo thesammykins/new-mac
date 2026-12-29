@@ -39,11 +39,14 @@ On an existing Mac use `mise exec -- python scripts/new_mac.py smart-update --pr
 
 ## What each component does
 
-Before any component, personal and work profiles (`repos_volume = true`) make
-`~/repos` its own APFS volume with dotfiles' `repos-volume.sh`, which needs sudo.
+On personal and work profiles (`repos_volume = true`), setup uses dotfiles'
+`repos-volume.sh` to create an APFS volume at the default `~/repos` before
+installing components. It needs sudo. Setup skips other developer roots and
+existing mounts. It leaves a populated plain folder in place; moving its
+projects is manual. See "Repos volume" in the dotfiles README.
 
-- `agents`: creates `~/.agents` and links Codex's and OpenCode's instructions
-  and OpenCode's skills folder to it.
+- `agents`: creates `~/.agents` and links Codex's, Amp's and OpenCode's
+  instructions and OpenCode's skills folder to it.
 - `brew`: installs the profile's Brewfile tiers through dotfiles'
   `scripts/brew-tiers.sh`, which trusts each Brewfile's taps first. One failed
   entry stops the run, so the App Store must be signed in. Profiles with
@@ -81,7 +84,3 @@ mise run check
 mise exec -- python scripts/new_mac.py plan --profile personal --dry-run
 mise exec -- python scripts/new_mac.py plan --profile ci --dry-run
 ```
-
-## Standing approvals
-
-- Push the Rex install step, missing-tool snapshot fix and agent-dev profile removal to `origin/main`, after a secret scan ([Sammy's approval](https://ampcode.com/threads/T-01a1c938-4f02-75a8-a875-fc8987a93641)).
